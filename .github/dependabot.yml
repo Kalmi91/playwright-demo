@@ -8,6 +8,11 @@ updates:
       prefix: ci
       include: scope
   - package-ecosystem: npm
+    # The major must match the Node version in CI.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
     directory: /
     schedule:
       interval: weekly
